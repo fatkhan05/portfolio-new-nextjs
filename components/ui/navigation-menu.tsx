@@ -1,8 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { motion, useScroll, useMotionValueEvent } from "framer-motion";
-import { Menu } from "lucide-react";
+import { motion, useScroll, useMotionValueEvent, AnimatePresence } from "framer-motion";
+import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navItems = [
@@ -102,7 +102,9 @@ export function AnimatedNavFramer() {
   };
 
   return (
-    <div className="fixed top-6 left-1/2 -translate-x-1/2 z-50">
+    <>
+    <MobileNav />
+    <div className="fixed top-6 left-1/2 -translate-x-1/2 z-50 hidden sm:block">
       <motion.nav
         initial={{ y: -80, opacity: 0 }}
         animate={isExpanded ? "expanded" : "collapsed"}
@@ -163,6 +165,92 @@ export function AnimatedNavFramer() {
           </motion.div>
         </div>
       </motion.nav>
+    </div>
+    </>
+  );
+}
+
+// Below 640px the six links do not fit in one row, so phones get a labelled menu button instead.
+function MobileNav() {
+  const [open, setOpen] = React.useState(false);
+  const wrapRef = React.useRef<HTMLDivElement>(null);
+  const buttonRef = React.useRef<HTMLButtonElement>(null);
+
+  React.useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
+    };
+    const onPointer = (e: PointerEvent) => {
+      if (!wrapRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+    };
+  }, [open]);
+
+  return (
+    <div ref={wrapRef} className="fixed top-3 inset-x-3 z-50 sm:hidden">
+      <nav
+        aria-label="Main"
+        className="flex h-12 items-center justify-between rounded-full border pl-4 pr-1 shadow-lg backdrop-blur-sm"
+        style={{ borderColor: "rgba(148,163,184,0.18)", backgroundColor: "rgba(11,16,32,0.85)" }}
+      >
+        <a
+          href="#home"
+          onClick={() => setOpen(false)}
+          className="flex h-11 items-center font-mono text-xs font-bold select-none"
+          aria-label="Fatkhan Akbar, back to top"
+        >
+          <span className="text-[#06B6D4]">&lt;</span>
+          <span className="text-white font-extrabold tracking-wider px-0.5">FA</span>
+          <span className="text-[#06B6D4]">/&gt;</span>
+        </a>
+
+        <button
+          ref={buttonRef}
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-controls="mobile-nav-links"
+          className="inline-flex h-11 items-center gap-2 rounded-full px-4 text-xs font-semibold text-slate-200 transition-colors hover:bg-white/10 active:bg-white/15"
+        >
+          {open ? <X className="h-4 w-4 text-cyan-400" aria-hidden="true" /> : <Menu className="h-4 w-4 text-cyan-400" aria-hidden="true" />}
+          {open ? "Close" : "Menu"}
+        </button>
+      </nav>
+
+      <AnimatePresence>
+        {open && (
+          <motion.ul
+            id="mobile-nav-links"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.18 }}
+            className="mt-2 flex flex-col gap-1 rounded-2xl border p-2 shadow-lg backdrop-blur-sm"
+            style={{ borderColor: "rgba(148,163,184,0.18)", backgroundColor: "rgba(11,16,32,0.95)" }}
+          >
+            {navItems.map((item) => (
+              <li key={item.name}>
+                <a
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className="flex h-11 items-center rounded-xl px-4 text-sm font-medium text-slate-300 transition-colors hover:bg-white/10 hover:text-white active:bg-white/15"
+                >
+                  {item.name}
+                </a>
+              </li>
+            ))}
+          </motion.ul>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
