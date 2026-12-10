@@ -3,7 +3,7 @@ import type { SkillCategory } from "@/types";
 export const skillCategories: SkillCategory[] = [
   {
     id: "frontend",
-    label: "FRONTEND",
+    label: "Frontend",
     subtitle: "Interfaces & experience",
     color: "cyan",
     skills: [
@@ -15,7 +15,7 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     id: "backend",
-    label: "BACKEND",
+    label: "Backend",
     subtitle: "Services & APIs",
     color: "blue",
     skills: [
@@ -27,7 +27,7 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     id: "database",
-    label: "DATABASE",
+    label: "Database",
     subtitle: "Data & persistence",
     color: "purple",
     skills: [
@@ -37,7 +37,7 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     id: "tools",
-    label: "TOOLS",
+    label: "Tools",
     subtitle: "Workflow & delivery",
     color: "green",
     skills: [

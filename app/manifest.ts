@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Fatkhan Akbar | Software Engineer & Web Developer",
     short_name: "Fatkhan Akbar",
     description:
-      "Official Portfolio Website of Fatkhan Akbar - Software Engineer specializing in Next.js, TypeScript, Laravel, and AI solutions.",
+      "Portfolio of Fatkhan Akbar, software engineer and web developer.",
     start_url: "/",
     display: "standalone",
     background_color: "#070B17",

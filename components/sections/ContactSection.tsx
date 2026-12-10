@@ -11,9 +11,10 @@ import { socialLinks } from "@/data/social-links";
 import { cn } from "@/lib/utils";
 
 const schema = z.object({
-  name:    z.string().min(2, "Name must be at least 2 characters").max(80, "Name is too long"),
+  name:    z.string().min(2, "Name must be at least 2 characters").max(80, "Name must be 80 characters or fewer"),
   email:   z.string().min(1, "Email is required").email("Please enter a valid email address"),
-  message: z.string().min(10, "Message must be at least 10 characters").max(2000, "Message is too long"),
+  message: z.string().min(10, "Message must be at least 10 characters").max(2000, "Message must be 2,000 characters or fewer"),
+  website: z.string().optional(),
 });
 
 type FormData = z.infer<typeof schema>;
@@ -27,7 +28,7 @@ async function sendContactForm(data: FormData): Promise<void> {
   });
   if (!res.ok) {
     const body = await res.json().catch(() => ({}));
-    throw new Error((body as { message?: string }).message ?? "Failed to send message");
+    throw new Error((body as { message?: string }).message ?? "Your message couldn't be sent. Please try again or email me directly.");
   }
 }
 
@@ -60,7 +61,7 @@ export default function ContactSection() {
       reset();
     } catch (err) {
       setSubmitState("error");
-      setServerError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+      setServerError(err instanceof Error ? err.message : "Your message couldn't be sent. Please try again or email me directly.");
     }
   };
 
@@ -106,10 +107,10 @@ export default function ContactSection() {
           <div className="text-center flex flex-col gap-3">
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight" style={{ color: "var(--text-primary)" }}>
               Let&apos;s Build Something{" "}
-              <span className="gradient-text">Together.</span>
+              <span className="gradient-text">Together</span>
             </h2>
             <p className="text-sm" style={{ color: "var(--text-secondary)" }}>
-              Have an idea, project, or opportunity? Let&apos;s talk.
+              Have a project, a job opening, or an idea? Send me a message.
             </p>
           </div>
         </ScrollReveal>
@@ -128,7 +129,7 @@ export default function ContactSection() {
             {submitState === "success" ? (
               <div className="flex flex-col items-center gap-4 py-8 text-center">
                 <CheckCircle size={48} style={{ color: "#06B6D4" }} aria-hidden="true" />
-                <h3 className="text-lg font-semibold" style={{ color: "var(--text-primary)" }}>Message sent!</h3>
+                <h3 className="text-lg font-semibold" style={{ color: "var(--text-primary)" }}>Message Sent</h3>
                 <p className="text-sm max-w-xs" style={{ color: "var(--text-secondary)" }}>
                   Thanks for reaching out. I&apos;ll get back to you as soon as possible.
                 </p>
@@ -137,7 +138,7 @@ export default function ContactSection() {
                   className="mt-2 text-sm underline underline-offset-2 transition-colors hover:text-[#06B6D4] focus-visible:outline-none"
                   style={{ color: "var(--text-muted)" }}
                 >
-                  Send another message
+                  Send Another Message
                 </button>
               </div>
             ) : (
@@ -201,6 +202,18 @@ export default function ContactSection() {
                     {...withGlow(register("message"))}
                   />
                   {errors.message && <p id="err-msg" className="text-xs" style={{ color: "#F87171" }} role="alert">{errors.message.message}</p>}
+                </div>
+
+                {/* Honeypot for spam bots: hidden from sighted users, screen readers, and keyboard focus */}
+                <div className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+                  <label htmlFor="contact-website">Leave this field empty</label>
+                  <input
+                    id="contact-website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    {...register("website")}
+                  />
                 </div>
 
                 {/* Server error */}

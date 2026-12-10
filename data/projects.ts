@@ -2,10 +2,10 @@ import type { Project } from "@/types";
 
 export const projects: Project[] = [
   {
-    id: "creator-tracking-system",
+    id: "cinema-ticketing-system",
     title: "Cinema Ticketing System",
     description:
-      "A creator tracking platform designed to monitor creator performance and organize important creator-related information.",
+      "A cinema ticketing app for browsing showtimes, choosing seats, and booking tickets.",
     image: "/image/project/tiket_bioskop.png",
     tags: ["Laravel", "PHP", "MySQL", "REST API"],
     githubUrl: null,
@@ -14,35 +14,35 @@ export const projects: Project[] = [
   },
   {
     id: "building-brand",
-    title: "Building Brand — Company Profile & E-Commerce",
+    title: "Building Brand: Company Profile & E-Commerce",
     description:
-      "Company profile and e-commerce platform integrated with ERP services to synchronize product information and support digital business operations.",
+      "A company profile and e-commerce site that syncs product data with the company's ERP.",
     image: "/image/project/textilindo.jpeg",
     tags: ["Next.js", "TypeScript", "ERP", "Supabase", "REST API"],
     githubUrl: null,
-    liveUrl: null,
+    liveUrl: "https://textilindo.com/",
     featured: true,
   },
   {
     id: "sentra-analitik",
     title: "Sentra Asia Mold",
     description:
-      "An analytics dashboard designed to present business data through interactive visualizations, helping users monitor metrics and understand performance.",
+      "An analytics dashboard with interactive charts for tracking business metrics.",
     image: "/image/project/mockup-sam.png",
-    tags: ["Next.Js", "TypeScript", "REST API"],
+    tags: ["Next.js", "TypeScript", "REST API"],
     githubUrl: null,
-    liveUrl: null,
+    liveUrl: "https://sentraasia.com/",
     featured: true,
   },
   {
     id: "web-profile-digital-kreatif-pro",
     title: "Web Profile Digital Kreatif Pro",
     description:
-      "A modern digital company profile website designed to present services, showcase capabilities, and provide a professional online presence.",
+      "A company profile website for Digital Kreatif Pro that presents the company's services and capabilities.",
     image: "/image/project/mockup-kreatif-pro.png",
     tags: ["Laravel", "TypeScript", "Tailwind CSS"],
     githubUrl: null,
-    liveUrl: null,
+    liveUrl: "https://digitalkreatifpro.com/",
     featured: true,
   },
 ];

@@ -10,9 +10,9 @@ export default function SkillsSection() {
         <ScrollReveal>
           <SectionHeading
             label="Tech Stack"
-            title="My Technology Ecosystem"
-            accentWord="Ecosystem"
-            description="Technologies, frameworks, and tools I use to build scalable applications, automate workflows, and create digital solutions."
+            title="Skills & Tools"
+            accentWord="Tools"
+            description="The languages, frameworks, and tools I use to build web applications, APIs, and workflow automation."
           />
         </ScrollReveal>
 
