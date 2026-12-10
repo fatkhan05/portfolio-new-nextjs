@@ -368,12 +368,13 @@ body {
   box-shadow: 0 0 30px rgba(6,182,212,0.12) !important;
 }
 
-/* ─── Stat card hover (server-safe CSS-only) ─────────────────────── */
-.stat-card {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+/* ─── About stats: columns split by hairlines, no cards ───────────── */
+.about-stats > div + div {
+  border-left: 1px solid var(--border);
+  padding-left: 0.75rem;
 }
-.stat-card:hover {
-  transform: translateY(-4px);
+@media (min-width: 640px) {
+  .about-stats > div + div { padding-left: 1.5rem; }
 }
 
 /* ─── Timeline glow line ─────────────────────────────────────────── */
@@ -392,17 +393,6 @@ section[id] { scroll-margin-top: 80px; }
 ::-webkit-scrollbar-track { background: var(--bg-base); }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
-
-/* ─── Orbit Animations ───────────────────────────────────────────── */
-@keyframes orbit-cw {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-@keyframes orbit-ccw {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(-360deg); }
-}
 
 /* ─── Terminal Blinking Cursor ─────────────────────────────────────── */
 @keyframes blink {

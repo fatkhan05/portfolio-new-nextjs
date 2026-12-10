@@ -166,7 +166,7 @@ interface SectionLook {
 // One look per page section, in page order. x/y are world units (visible height is about 5).
 const DESKTOP: SectionLook[] = [
   { id: "home",       shape: 0, x: 2.25, y: 0.05,  scale: 0.88, alpha: 1.0,  tiltX: 0,    wave: 0 },
-  { id: "about",      shape: 1, x: 1.95, y: 0,     scale: 0.85, alpha: 0.45, tiltX: 0.2,  wave: 0 },
+  { id: "about",      shape: 1, x: 2.1,  y: 0,     scale: 0.78, alpha: 0.7,  tiltX: 0.2,  wave: 0 },
   { id: "projects",   shape: 2, x: 0,    y: -1.35, scale: 1.15, alpha: 0.5,  tiltX: 0.45, wave: 0.22 },
   { id: "skills",     shape: 3, x: 0,    y: 0,     scale: 1.15, alpha: 0.5,  tiltX: 1.05, wave: 0 },
   { id: "experience", shape: 4, x: 3.0,  y: 0,     scale: 0.95, alpha: 0.55, tiltX: 0.1,  wave: 0 },
@@ -180,7 +180,8 @@ const COMPACT: SectionLook[] = DESKTOP.map((s) => ({
   x: s.id === "home" ? 0.92 : 0,
   y: s.id === "home" ? 0.55 : s.y * 0.6,
   scale: s.scale * (s.id === "home" ? 0.85 : 0.6),
-  alpha: s.alpha * (s.id === "home" ? 0.6 : 0.75),
+  // About is bright on desktop because it fills the empty column; here it sits under the paragraph.
+  alpha: s.id === "about" ? 0.3 : s.alpha * (s.id === "home" ? 0.6 : 0.75),
 }));
 
 /* Shaders ----------------------------------------------------------------- */
