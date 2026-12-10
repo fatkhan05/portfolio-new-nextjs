@@ -47,17 +47,6 @@ body {
   position: relative;
   background-color: var(--bg-base);
 }
-.bg-grid::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(6,182,212,0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(6,182,212,0.035) 1px, transparent 1px);
-  background-size: 48px 48px;
-  pointer-events: none;
-  z-index: 0;
-}
 .bg-grid::after {
   content: "";
   position: fixed;
@@ -142,12 +131,85 @@ body {
 
 /* ─── Project card hover ─────────────────────────────────────────── */
 .project-card {
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, background 0.4s ease;
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, background 0.4s ease;
 }
 .project-card:hover {
-  transform: translateY(-8px);
+  --lift: -8px;
   border-color: rgba(6, 182, 212, 0.55) !important;
   box-shadow: 0 20px 48px -10px rgba(6, 182, 212, 0.28), 0 0 32px rgba(59, 130, 246, 0.18), inset 0 0 16px rgba(6, 182, 212, 0.05);
+}
+
+/* Light spot that follows the cursor on a tilted project card */
+.project-card-glare {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(520px circle at var(--gx, 50%) var(--gy, 50%), rgba(103, 232, 249, 0.13), transparent 45%);
+  transition: opacity 0.4s ease;
+}
+
+.project-card:hover .project-card-glare { opacity: 1; }
+
+/* ─── Interactive layer ──────────────────────────────────────────── */
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 1px solid rgba(103, 232, 249, 0.55);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+  will-change: transform;
+}
+
+.cursor-ring[data-active="true"] {
+  background-color: rgba(6, 182, 212, 0.10);
+  border-color: rgba(103, 232, 249, 0.85);
+}
+
+.motion-paused *,
+.motion-paused *::before,
+.motion-paused *::after {
+  animation-play-state: paused !important;
+}
+
+.motion-toggle {
+  background: rgba(11, 16, 32, 0.85);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.motion-toggle:hover {
+  color: var(--text-primary);
+  border-color: rgba(6, 182, 212, 0.5);
+}
+
+.motion-toggle:active { transform: scale(0.96); }
+
+.hero-outline-btn {
+  background: transparent;
+  border: 1px solid rgba(6, 182, 212, 0.45);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.15s ease;
+}
+
+.hero-outline-btn:hover {
+  background: rgba(6, 182, 212, 0.12);
+  border-color: rgba(6, 182, 212, 0.7);
+  color: #06B6D4;
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.2);
 }
 
 /* GitHub action btn inside project card */

@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 import type { ExperienceItem } from "@/types";
+import TimelineLine from "@/components/interactive/TimelineLine";
 
 // Per-tag pill styles matching project card palette
 const tagPalette: Record<string, { bg: string; text: string; border: string }> = {
@@ -35,13 +36,7 @@ export default function ExperienceCard({ item, isLast = false, className }: Expe
           aria-hidden="true"
         />
         {/* Gradient line */}
-        {!isLast && (
-          <div
-            className="w-px flex-1 mt-2 timeline-line"
-            style={{ minHeight: "2rem" }}
-            aria-hidden="true"
-          />
-        )}
+        {!isLast && <TimelineLine />}
       </div>
 
       {/* Card */}

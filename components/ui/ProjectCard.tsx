@@ -1,7 +1,9 @@
 "use client";
 
+import { useRef } from "react";
 import { ExternalLink } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useFinePointer, useMotionPaused } from "@/lib/motion-store";
 import type { Project } from "@/types";
 
 function GithubIcon({ size = 13 }: { size?: number }) {
@@ -31,11 +33,38 @@ interface ProjectCardProps {
 
 export default function ProjectCard({ project, className }: ProjectCardProps) {
   const monogram = getMonogram(project.title);
+  const cardRef = useRef<HTMLElement>(null);
+  const fine = useFinePointer();
+  const paused = useMotionPaused();
+  const tilt = fine && !paused;
+
+  // Tilt toward the cursor and move the light spot with it (mouse only).
+  const onPointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    const el = cardRef.current;
+    if (!tilt || !el || e.pointerType !== "mouse") return;
+    const rect = el.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    el.style.setProperty("--rx", `${((0.5 - py) * 7).toFixed(2)}deg`);
+    el.style.setProperty("--ry", `${((px - 0.5) * 9).toFixed(2)}deg`);
+    el.style.setProperty("--gx", `${(px * 100).toFixed(1)}%`);
+    el.style.setProperty("--gy", `${(py * 100).toFixed(1)}%`);
+  };
+
+  const onPointerLeave = () => {
+    const el = cardRef.current;
+    if (!el) return;
+    el.style.setProperty("--rx", "0deg");
+    el.style.setProperty("--ry", "0deg");
+  };
 
   return (
     <article
+      ref={cardRef}
+      onPointerMove={onPointerMove}
+      onPointerLeave={onPointerLeave}
       className={cn(
-        "project-card group flex flex-col rounded-2xl overflow-hidden cursor-pointer transition-all duration-500",
+        "project-card group relative flex flex-col rounded-2xl overflow-hidden",
         className
       )}
       style={{
@@ -43,6 +72,7 @@ export default function ProjectCard({ project, className }: ProjectCardProps) {
         border: "1px solid rgba(148, 163, 184, 0.12)",
       }}
     >
+      {tilt && <div className="project-card-glare" aria-hidden="true" />}
       {/* Top Browser Frame Mockup */}
       <div className="relative w-full overflow-hidden bg-[#0A0F1D] flex flex-col border-b border-slate-800/60">
         {/* macOS Control Dots Header */}

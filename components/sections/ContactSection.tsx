@@ -9,6 +9,8 @@ import SocialLinks from "@/components/ui/SocialLinks";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import { socialLinks } from "@/data/social-links";
 import { cn } from "@/lib/utils";
+import RevealWords from "@/components/interactive/RevealWords";
+import Magnetic from "@/components/interactive/Magnetic";
 
 const schema = z.object({
   name:    z.string().min(2, "Name must be at least 2 characters").max(80, "Name must be 80 characters or fewer"),
@@ -105,9 +107,8 @@ export default function ContactSection() {
         {/* Heading */}
         <ScrollReveal>
           <div className="text-center flex flex-col gap-3">
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight" style={{ color: "var(--text-primary)" }}>
-              Let&apos;s Build Something{" "}
-              <span className="gradient-text">Together</span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.1]" style={{ color: "var(--text-primary)" }}>
+              <RevealWords text="Let's Build Something Together" accentWord="Together" />
             </h2>
             <p className="text-sm" style={{ color: "var(--text-secondary)" }}>
               Have a project, a job opening, or an idea? Send me a message.
@@ -229,10 +230,11 @@ export default function ContactSection() {
                 )}
 
                 {/* Submit */}
+                <Magnetic className="self-start" strength={0.2}>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="btn-gradient btn-shine self-start inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold disabled:opacity-60 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4] focus-visible:ring-offset-2"
+                  className="btn-gradient btn-shine inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold disabled:opacity-60 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4] focus-visible:ring-offset-2"
                 >
                   {isSubmitting ? (
                     <>
@@ -249,6 +251,7 @@ export default function ContactSection() {
                     </>
                   )}
                 </button>
+                </Magnetic>
               </form>
             )}
           </div>

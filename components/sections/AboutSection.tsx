@@ -1,6 +1,7 @@
 import SectionHeading from "@/components/ui/SectionHeading";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import OrbitDiagram from "@/components/ui/OrbitDiagram";
+import CountUp from "@/components/interactive/CountUp";
 import type { StatItem } from "@/types";
 
 const stats: StatItem[] = [
@@ -126,7 +127,7 @@ export default function AboutSection() {
                       boxShadow: statGlows[i].shadow,
                     }}
                   >
-                    <span className="text-2xl font-bold gradient-text">{stat.value}</span>
+                    <CountUp value={stat.value} className="text-2xl font-bold gradient-text tabular-nums" />
                     <span className="text-xs leading-tight" style={{ color: "var(--text-muted)" }}>{stat.label}</span>
                   </div>
                 ))}
