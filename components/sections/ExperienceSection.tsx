@@ -12,7 +12,7 @@ export default function ExperienceSection() {
             label="Career"
             title="Work Experience"
             accentWord="Experience"
-            description="My professional journey — building and shipping real-world applications and systems."
+            description="Where I've worked and what I built there."
           />
         </ScrollReveal>
 

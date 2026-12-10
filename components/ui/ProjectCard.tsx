@@ -58,7 +58,7 @@ export default function ProjectCard({ project, className }: ProjectCardProps) {
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={project.image}
-              alt={project.title}
+              alt={`${project.title} preview`}
               className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
             />
           ) : (

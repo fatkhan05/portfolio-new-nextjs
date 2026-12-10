@@ -12,7 +12,7 @@ export default function ProjectsSection() {
             label="My Work"
             title="Featured Projects"
             accentWord="Projects"
-            description="A selection of web applications and digital products I've built — from creator platforms and e-commerce systems to analytics dashboards and company profiles."
+            description="Web applications I've built for cinema ticketing, e-commerce, business analytics, and company profiles."
             align="left"
           />
         </ScrollReveal>

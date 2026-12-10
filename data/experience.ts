@@ -8,14 +8,13 @@ export const experiences: ExperienceItem[] = [
     period: "Jan 2026 – Present",
     tags: ["Laravel", "PHP", "ERP", "REST API", "CEISA 4.0"],
     responsibilities: [
-      "Analyze business processes and identify opportunities for operational improvement.",
-      "Develop applications and automation solutions to reduce manual work.",
-      "Integrate business systems with ERP services and external platforms.",
-      "Develop an ERP and CEISA 4.0 integration to automate import document workflows.",
-      "Work on API integrations and business process optimization.",
+      "Analyze business processes and identify where operations can improve.",
+      "Build applications and automation tools that reduce manual work.",
+      "Integrate business systems with the ERP and external platforms through REST APIs.",
+      "Build the integration between the ERP and CEISA 4.0 (Indonesia's customs system) to automate import document workflows.",
     ],
     achievement:
-      "Previously manual PIB document preparation took approximately 45 minutes per document. The integration aims to reduce manual processing through automated data transfer.",
+      "Preparing one PIB (import declaration) document by hand took about 45 minutes. The integration is designed to transfer this data automatically to cut that manual work.",
   },
   {
     id: "cv-natusi",

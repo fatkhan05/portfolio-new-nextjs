@@ -23,11 +23,10 @@ export const metadata: Metadata = {
     template: "%s | Fatkhan Akbar",
   },
   description:
-    "Official Portfolio of Fatkhan Akbar — Software Engineer specializing in Next.js, TypeScript, Laravel, REST APIs, and AI automation solutions.",
+    "Portfolio of Fatkhan Akbar, a software engineer and web developer building web apps, REST APIs, and AI automation with Next.js, TypeScript, and Laravel.",
   keywords: [
     "Fatkhan Akbar",
     "fatkhanakbar",
-    "FATKHAN AKBAR",
     "Fatkhan Akbar Developer",
     "Fatkhan Akbar Software Engineer",
     "Fatkhan Akbar Portfolio",
@@ -51,14 +50,14 @@ export const metadata: Metadata = {
     url: SITE_URL,
     title: "Fatkhan Akbar | Software Engineer & Web Developer",
     description:
-      "Official Portfolio of Fatkhan Akbar — Software Engineer specializing in Next.js, TypeScript, Laravel, and AI automation solutions.",
+      "Portfolio of Fatkhan Akbar, a software engineer and web developer building web apps, REST APIs, and AI automation with Next.js, TypeScript, and Laravel.",
     siteName: "Fatkhan Akbar Portfolio",
     images: [
       {
         url: "/image/main-loggo.webp",
         width: 800,
         height: 800,
-        alt: "Fatkhan Akbar - Software Engineer & Web Developer",
+        alt: "Fatkhan Akbar logo",
       },
     ],
     locale: "en_US",
@@ -68,7 +67,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Fatkhan Akbar | Software Engineer & Web Developer",
     description:
-      "Official Portfolio of Fatkhan Akbar — Software Engineer specializing in Next.js, TypeScript, Laravel, and AI automation solutions.",
+      "Portfolio of Fatkhan Akbar, a software engineer and web developer building web apps, REST APIs, and AI automation with Next.js, TypeScript, and Laravel.",
     images: ["/image/main-loggo.webp"],
     creator: "@fatkhanakbar",
   },
@@ -111,18 +110,12 @@ const jsonLdData = [
     name: "Fatkhan Akbar",
     givenName: "Fatkhan",
     familyName: "Akbar",
-    alternateName: [
-      "fatkhanakbar",
-      "FATKHAN AKBAR",
-      "Fatkhan Akbar Developer",
-      "Fatkhan Akbar Software Engineer",
-      "Fatkhan Akbar Web Developer",
-    ],
+    alternateName: ["fatkhanakbar"],
     url: SITE_URL,
     image: `${SITE_URL}/image/main-loggo.webp`,
     jobTitle: "Software Engineer",
     description:
-      "Fatkhan Akbar is a Software Engineer specializing in Next.js, TypeScript, Laravel, REST APIs, and AI automation solutions.",
+      "Fatkhan Akbar is a software engineer and web developer who builds web applications, REST APIs, and AI automation with Next.js, TypeScript, and Laravel.",
     sameAs: [
       "https://github.com/fatkhan05",
       "https://linkedin.com/in/fatkhanakbar",
@@ -154,7 +147,7 @@ const jsonLdData = [
     name: "Fatkhan Akbar Portfolio",
     alternateName: "Fatkhan Akbar Website",
     description:
-      "Official Portfolio Website of Fatkhan Akbar - Software Engineer & Web Developer",
+      "Portfolio of Fatkhan Akbar, software engineer and web developer",
     publisher: {
       "@id": `${SITE_URL}/#person`,
     },
@@ -165,7 +158,7 @@ const jsonLdData = [
     "@type": "ProfilePage",
     "@id": `${SITE_URL}/#profilepage`,
     url: SITE_URL,
-    name: "Fatkhan Akbar - Software Engineer Portfolio",
+    name: "Fatkhan Akbar | Software Engineer & Web Developer",
     mainEntity: {
       "@id": `${SITE_URL}/#person`,
     },

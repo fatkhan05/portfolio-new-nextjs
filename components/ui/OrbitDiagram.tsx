@@ -98,7 +98,7 @@ function OrbitBadge({ badge }: { badge: BadgeData }) {
           {/* Outer container rotates back to neutral angle */}
           <div style={{ transform: `rotate(${-badge.angle}deg)` }}>
             {/* Centering wrapper so the center of the pill is exactly on the orbit line */}
-            <div className="relative -translate-x-1/2 -translate-y-1/2">
+            <div className="relative -translate-x-1/2 -translate-y-1/2 max-sm:w-max">
               <motion.div
                 className="pointer-events-auto cursor-pointer inline-flex items-center gap-1.5 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full whitespace-nowrap select-none text-xs font-semibold tracking-wide"
                 onMouseEnter={() => setIsHovered(true)}
@@ -137,8 +137,8 @@ function OrbitBadge({ badge }: { badge: BadgeData }) {
 export default function OrbitDiagram() {
   return (
     <div
-      className="relative w-72 h-72 sm:w-80 sm:h-80 mx-auto select-none [--r-outer:144px] sm:[--r-outer:160px] [--r-mid:106px] sm:[--r-mid:118px]"
-      aria-label="Interactive skill orbit diagram"
+      className="relative w-52 h-52 sm:w-80 sm:h-80 mx-auto select-none [--r-outer:104px] sm:[--r-outer:160px] [--r-mid:77px] sm:[--r-mid:118px]"
+      aria-label="Orbit diagram of my core stack: React, Next.js, TypeScript, Laravel, and Node.js"
     >
       {/* Outer ring (Solid) */}
       <div

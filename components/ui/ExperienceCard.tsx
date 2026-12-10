@@ -113,7 +113,7 @@ export default function ExperienceCard({ item, isLast = false, className }: Expe
               color: "var(--text-secondary)",
             }}
           >
-            <span className="font-semibold" style={{ color: "var(--accent-cyan)" }}>Note: </span>
+            <span className="font-semibold" style={{ color: "var(--accent-cyan)" }}>Goal: </span>
             {item.achievement}
           </div>
         )}

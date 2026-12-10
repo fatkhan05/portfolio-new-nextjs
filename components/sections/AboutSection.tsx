@@ -6,7 +6,7 @@ import type { StatItem } from "@/types";
 const stats: StatItem[] = [
   { value: "3+",  label: "Years Experience"   },
   { value: "10+", label: "Projects Completed" },
-  { value: "∞",   label: "Technologies"       },
+  { value: "13",  label: "Technologies"       },
 ];
 
 const aboutCodeLines = [
@@ -31,7 +31,7 @@ const aboutCodeLines = [
   },
   {
     tokens: [
-      { text: '  "AI Solutions"', color: "#4ADE80" },
+      { text: '  "AI Automation"', color: "#4ADE80" },
       { text: "];",              color: "#F1F5F9" },
     ],
   },

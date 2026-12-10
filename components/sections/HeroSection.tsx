@@ -154,10 +154,11 @@ export default function HeroSection() {
             <motion.div variants={itemVariants} className="flex flex-wrap items-center gap-3">
               {/* Download CV — gradient pill */}
               <a
-                href="/cv/fatkhan-akbar-cv.pdf"
+                href="https://docs.google.com/document/d/1YgyiCLXqUeX-twrZF0PRsZxu3qTTPvNJ/edit?rtpof=true&sd=true"
                 download
                 className="btn-gradient btn-shine inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cyan)]"
                 aria-label="Download Fatkhan Akbar's CV (PDF)"
+                target="_blank"
               >
                 <Download size={15} aria-hidden="true" />
                 Download CV
@@ -192,7 +193,7 @@ export default function HeroSection() {
 
             {/* 5. Social links */}
             <motion.div variants={itemVariants} className="flex items-center gap-3">
-              <span className="text-xs font-medium" style={{ color: "var(--text-muted)" }}>Follow me:</span>
+              <span className="text-xs font-medium" style={{ color: "var(--text-muted)" }}>Find me on:</span>
               <SocialLinks links={socialLinks} />
             </motion.div>
           </div>

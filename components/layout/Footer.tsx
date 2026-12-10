@@ -21,7 +21,7 @@ export default function Footer() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/image/main-loggo.webp"
-              alt="Fatkhan Akbar Logo"
+              alt=""
               className="h-8 w-auto object-contain"
             />
             <div className="flex flex-col items-start gap-0.5">
