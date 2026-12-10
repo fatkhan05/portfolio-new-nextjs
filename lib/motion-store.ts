@@ -39,6 +39,11 @@ export function useMotionPaused(): boolean {
   return useSyncExternalStore(subscribeMotion, read, () => false);
 }
 
+/** Sends a pulse through the particle field from a point on screen (client coordinates). */
+export function pulseParticles(x: number, y: number): void {
+  window.dispatchEvent(new CustomEvent("particles:pulse", { detail: { x, y } }));
+}
+
 let sceneReady = false;
 const readyListeners = new Set<Listener>();
 

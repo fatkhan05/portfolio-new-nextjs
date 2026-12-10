@@ -212,6 +212,81 @@ body {
   box-shadow: 0 0 20px rgba(6, 182, 212, 0.2);
 }
 
+/* ─── Contact form ───────────────────────────────────────────────── */
+.contact-panel {
+  background: rgba(11, 16, 32, 0.82);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.contact-label {
+  color: var(--text-secondary);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: color 0.25s ease;
+}
+
+.contact-field:focus-within .contact-label { color: #67E8F9; }
+
+.contact-input {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0 0.75rem;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #64748B;
+  border-radius: 0;
+  color: var(--text-primary);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  outline: none;
+  transition: border-color 0.25s ease;
+}
+
+.contact-input::placeholder { color: #7B8BA3; }
+.contact-input:hover { border-bottom-color: #94A3B8; }
+.contact-input:focus-visible { outline: none; }
+
+/* The focus indicator: a 2px gradient line that grows across the underline */
+.contact-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #06B6D4, #3B82F6);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.contact-field:focus-within .contact-line { transform: scaleX(1); }
+
+.contact-field[data-invalid="true"] .contact-input { border-bottom-color: #F87171; }
+.contact-field[data-invalid="true"] .contact-line { background: #F87171; }
+
+.contact-send-icon {
+  background: rgba(7, 11, 23, 0.28);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.contact-send:hover .contact-send-icon { transform: translateX(3px) rotate(-12deg); }
+
+.contact-direct {
+  background: linear-gradient(90deg, #06B6D4, #3B82F6) no-repeat left bottom / 0% 2px;
+  padding-bottom: 2px;
+  transition: background-size 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s ease;
+}
+
+.contact-direct:hover { background-size: 100% 2px; color: #67E8F9 !important; }
+
+.contact-row { transition: padding 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+.contact-row:hover { padding-left: 0.5rem; padding-right: 0.25rem; }
+.contact-row-icon { transition: transform 0.3s ease, color 0.3s ease; }
+.contact-row:hover .contact-row-icon { color: #06B6D4; transform: translate(2px, -2px); }
+
 /* GitHub action btn inside project card */
 .project-gh-btn {
   transition: border-color 0.25s ease, color 0.25s ease;

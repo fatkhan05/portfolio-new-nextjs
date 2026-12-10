@@ -270,6 +270,7 @@ interface Options {
 }
 
 const SHAPES: ShapeFn[] = [sphere, rings, wave, galaxy, helix, shell];
+const PULSE_EVENT = "particles:pulse";
 const CAMERA_Z = 6;
 const FOV = 45;
 const INTERACTIVE = "a, button, input, textarea, select, label, [role='button']";
@@ -430,7 +431,17 @@ export function createParticleScene(canvas: HTMLCanvasElement, options: Options)
     }
   }
 
+  // Lets the page fire a pulse from a screen point, e.g. when the contact form is sent.
+  function onPulseEvent(e: Event) {
+    const detail = (e as CustomEvent<{ x: number; y: number }>).detail;
+    if (paused || !detail) return;
+    const w = toWorld(detail.x, detail.y);
+    uniforms.uShock.value.set(w.x, w.y, 0);
+    uniforms.uShockAge.value = 0;
+  }
+
   const ro = new ResizeObserver(() => measureSections());
+  window.addEventListener(PULSE_EVENT, onPulseEvent);
   ro.observe(document.body);
   window.addEventListener("resize", resize);
   window.addEventListener("pointermove", onPointerMove, { passive: true });
@@ -540,6 +551,7 @@ export function createParticleScene(canvas: HTMLCanvasElement, options: Options)
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener(PULSE_EVENT, onPulseEvent);
       document.documentElement.removeEventListener("pointerleave", onPointerLeave);
       canvas.removeEventListener("webglcontextlost", onContextLost);
       geometry.dispose();
