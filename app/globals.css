@@ -296,15 +296,67 @@ body {
   color: #06B6D4 !important;
 }
 
-/* ─── Skill card hover ───────────────────────────────────────────── */
-.skill-card {
-  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+/* ─── Skill index ────────────────────────────────────────────────── */
+.skill-index { border-bottom: 1px solid var(--border); }
+
+/* Divider that draws itself when the row scrolls in */
+.skill-row-rule {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--border);
+  transform-origin: left;
+  transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.skill-card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(6, 182, 212, 0.40) !important;
-  box-shadow: 0 16px 36px -8px rgba(6, 182, 212, 0.20), 0 0 24px rgba(59, 130, 246, 0.12);
+
+.skill-index[data-ready] .skill-row:not([data-shown]) .skill-row-rule { transform: scaleX(0); }
+
+.skill-index[data-ready] .skill-row > :not(.skill-row-rule) {
+  transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
+.skill-index[data-ready] .skill-row > :nth-child(3) { transition-delay: 0.08s; }
+.skill-index[data-ready] .skill-row:not([data-shown]) > :not(.skill-row-rule) {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+/* Light that follows the cursor across the hovered row */
+.skill-row::before {
+  content: "";
+  position: absolute;
+  inset: 0 -1.25rem;
+  border-radius: 1.25rem;
+  background: radial-gradient(460px circle at calc(var(--mx, 50%) + 1.25rem) var(--my, 50%), rgba(6, 182, 212, 0.09), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.skill-row-num { color: var(--text-secondary); transition: color 0.3s ease; }
+.skill-row-title {
+  color: var(--text-primary);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.skill-item-icon {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+  transition-delay: calc(var(--i, 0) * 45ms);
+}
+
+.skill-index[data-track] .skill-row:hover::before { opacity: 1; }
+.skill-index[data-track] .skill-row:hover .skill-row-num { color: #67E8F9; }
+.skill-index[data-track] .skill-row:hover .skill-row-title { transform: translateX(10px); }
+.skill-index[data-track] .skill-row:hover .skill-item-icon {
+  transform: translateY(-4px);
+  border-color: rgba(6, 182, 212, 0.5);
+}
+
+/* The rows you are not pointing at step back */
+.skill-index[data-track]:hover .skill-row[data-shown]:not(:hover) > :not(.skill-row-rule) { opacity: 0.45; }
 
 /* ─── Experience card hover ──────────────────────────────────────── */
 .experience-card {

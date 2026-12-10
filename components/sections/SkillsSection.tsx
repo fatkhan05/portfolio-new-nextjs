@@ -1,28 +1,23 @@
 import SectionHeading from "@/components/ui/SectionHeading";
-import SkillCard from "@/components/ui/SkillCard";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import SkillIndex from "@/components/interactive/SkillIndex";
 import { skillCategories } from "@/data/skills";
 
 export default function SkillsSection() {
   return (
     <section id="skills" className="relative py-28 px-4">
-      <div className="relative z-10 w-full max-w-6xl mx-auto flex flex-col gap-14">
+      <div className="relative z-10 w-full max-w-6xl mx-auto flex flex-col gap-12">
         <ScrollReveal>
           <SectionHeading
             label="Tech Stack"
             title="Skills & Tools"
             accentWord="Tools"
             description="The languages, frameworks, and tools I use to build web applications, APIs, and workflow automation."
+            align="left"
           />
         </ScrollReveal>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {skillCategories.map((category, i) => (
-            <ScrollReveal key={category.id} delay={(i % 4) as 0 | 1 | 2 | 3 | 4}>
-              <SkillCard category={category} className="h-full" />
-            </ScrollReveal>
-          ))}
-        </div>
+        <SkillIndex categories={skillCategories} />
       </div>
     </section>
   );
