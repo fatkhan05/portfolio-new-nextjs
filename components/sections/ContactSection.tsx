@@ -273,11 +273,11 @@ export default function ContactSection() {
           <div className="flex flex-col gap-4">
             <p className="text-xs" style={{ color: "var(--text-secondary)" }}>Or reach me directly</p>
             <a
-              href="mailto:fatkhanakbar46@gmail.com"
+              href="mailto:fatkhan.akbar.work@gmail.com"
               className="contact-direct self-start text-lg sm:text-2xl font-semibold tracking-tight [overflow-wrap:anywhere]"
               style={{ color: "var(--text-primary)" }}
             >
-              fatkhanakbar46@gmail.com
+              fatkhan.akbar.work@gmail.com
             </a>
             <ul className="flex flex-col border-t" style={{ borderColor: "var(--border)" }}>
               {directLinks.map((link) => (

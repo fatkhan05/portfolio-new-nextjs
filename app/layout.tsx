@@ -119,7 +119,7 @@ const jsonLdData = [
     sameAs: [
       "https://github.com/fatkhan05",
       "https://linkedin.com/in/fatkhanakbar",
-      "mailto:fatkhanakbar46@gmail.com",
+      "mailto:fatkhan.akbar.work@gmail.com",
     ],
     knowsAbout: [
       "Software Engineering",
