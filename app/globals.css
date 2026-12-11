@@ -449,6 +449,48 @@ body {
   background: linear-gradient(to bottom, var(--accent-cyan), rgba(6,182,212,0.1));
 }
 
+/* ─── Footer ─────────────────────────────────────────────────────── */
+.footer-label {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.footer-link {
+  color: var(--text-primary);
+  transition: color 0.25s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.footer-link:hover { color: #67E8F9; transform: translateX(4px); }
+.footer-link-icon { color: var(--text-secondary); transition: transform 0.3s ease, color 0.3s ease; }
+.footer-link:hover .footer-link-icon { color: #67E8F9; transform: translate(2px, -2px); }
+
+.footer-top { color: var(--text-primary); }
+.footer-top-circle {
+  border: 1px solid var(--border);
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+.footer-top:hover .footer-top-circle { border-color: rgba(6, 182, 212, 0.6); background: rgba(6, 182, 212, 0.1); }
+.footer-top-icon { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+.footer-top:hover .footer-top-icon { transform: translateY(-3px); }
+
+/* Full-width name: outline always, gradient fill under the cursor spotlight */
+.footer-wordmark { overflow: hidden; padding-bottom: 2px; }
+.footer-wordmark svg { transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
+.footer-wordmark[data-ready]:not([data-shown]) svg { transform: translateY(105%); }
+
+.footer-wordmark-text {
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  /* Sized so the name's natural width is the full 1000-unit viewBox; textLength then barely adjusts it */
+  font-size: 119px;
+  font-weight: 800;
+}
+.footer-wordmark-outline { fill: none; stroke: rgba(148, 163, 184, 0.28); stroke-width: 1.2; }
+.footer-wordmark-fill { opacity: 0.3; transition: opacity 0.5s ease; }
+.footer-wordmark[data-track] .footer-wordmark-fill { opacity: 0; }
+.footer-wordmark[data-track]:hover .footer-wordmark-fill { opacity: 1; }
+
 /* ─── Focus / scrollbar ──────────────────────────────────────────── */
 :focus-visible {
   outline: 2px solid var(--accent-cyan);
