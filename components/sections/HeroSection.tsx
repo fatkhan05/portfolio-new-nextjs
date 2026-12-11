@@ -39,7 +39,7 @@ const facts: HeroFact[] = [
   { id: "now", label: "Now", value: current.position, detail: `${current.company} · ${current.period}` },
   { id: "years", label: stats[0].label, value: stats[0].value, figure: true },
   { id: "projects", label: stats[1].label, value: stats[1].value, figure: true },
-  { id: "stack", label: "Core stack", value: "React · Next.js · TypeScript · Laravel · Node.js" },
+  { id: "stack", label: "Core stack", value: "Go · Laravel · React · Next.js · TypeScript" },
 ];
 
 export default function HeroSection() {
@@ -85,8 +85,8 @@ export default function HeroSection() {
             <motion.div variants={itemVariants}>
               <p className="text-[0.9375rem] leading-7 max-w-lg" style={{ color: "var(--text-secondary)" }}>
                 Software Engineer with 3+ years of experience building web applications, scalable
-                systems, and digital products. Currently developing AI automation and business
-                process integration solutions.
+                systems, and digital products. Currently building backend services in Go and
+                Laravel for a Leads Management System.
               </p>
             </motion.div>
 

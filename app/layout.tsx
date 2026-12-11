@@ -128,6 +128,7 @@ const jsonLdData = [
       "Next.js",
       "React",
       "TypeScript",
+      "Go",
       "Laravel",
       "PHP",
       "Node.js",

@@ -164,7 +164,15 @@ export default function HeroFacts({ facts }: { facts: HeroFact[] }) {
               </dt>
               <dd className={f.figure ? "hero-fact-figure" : "hero-fact-value"}>{f.value}</dd>
               {f.detail && (
-                <dd className="text-xs" style={{ color: "var(--text-secondary)" }}>{f.detail}</dd>
+                <dd className="text-xs" style={{ color: "var(--text-secondary)" }}>
+                  {/* Wrap only between parts, so a company name or a date range stays whole. */}
+                  {f.detail.split(" · ").map((part, i) => (
+                    <span key={part}>
+                      {i > 0 && " · "}
+                      <span className="whitespace-nowrap">{part}</span>
+                    </span>
+                  ))}
+                </dd>
               )}
             </div>
           );

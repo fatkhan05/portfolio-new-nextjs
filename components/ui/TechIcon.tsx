@@ -73,6 +73,16 @@ export default function TechIcon({ name, size = 16, className = "" }: TechIconPr
     );
   }
 
+  // 6b. Go (exact match, so names such as "MongoDB" don't land here)
+  if (normalized === "go" || normalized === "golang") {
+    return (
+      <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none">
+        <rect width="24" height="24" rx="4" fill="#00ADD8"/>
+        <text x="12" y="16" textAnchor="middle" fill="#FFF" fontWeight="bold" fontSize="11" fontFamily="monospace">GO</text>
+      </svg>
+    );
+  }
+
   // 7. Node.js
   if (normalized.includes("node")) {
     return (
