@@ -169,7 +169,7 @@ const DESKTOP: SectionLook[] = [
   { id: "about",      shape: 1, x: 2.1,  y: 0,     scale: 0.78, alpha: 0.7,  tiltX: 0.2,  wave: 0 },
   { id: "projects",   shape: 2, x: 0,    y: -1.35, scale: 1.15, alpha: 0.5,  tiltX: 0.45, wave: 0.22 },
   { id: "skills",     shape: 3, x: 0,    y: 0,     scale: 1.15, alpha: 0.5,  tiltX: 1.05, wave: 0 },
-  { id: "experience", shape: 4, x: 3.0,  y: 0,     scale: 0.95, alpha: 0.55, tiltX: 0.1,  wave: 0 },
+  { id: "experience", shape: 4, x: 3.0,  y: 0,     scale: 0.95, alpha: 0.38, tiltX: 0.1,  wave: 0 },
   { id: "contact",    shape: 5, x: 0,    y: 0,     scale: 1.15, alpha: 0.38, tiltX: 0,    wave: 0 },
 ];
 

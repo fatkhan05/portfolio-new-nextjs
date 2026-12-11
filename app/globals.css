@@ -425,14 +425,52 @@ body {
 /* The rows you are not pointing at step back */
 .skill-index[data-track]:hover .skill-row[data-shown]:not(:hover) > :not(.skill-row-rule) { opacity: 0.45; }
 
-/* ─── Experience card hover ──────────────────────────────────────── */
-.experience-card {
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+/* ─── Experience timeline ────────────────────────────────────────── */
+.exp-year { color: var(--text-primary); }
+
+/* Rail along the left of the list; the fill grows with scroll */
+.exp-rail {
+  position: absolute;
+  top: 0.55rem;
+  bottom: 0;
+  left: 7px;
+  width: 1px;
+  background: var(--border);
 }
-.experience-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(6,182,212,0.30) !important;
-  box-shadow: 0 0 30px rgba(6,182,212,0.12) !important;
+.exp-rail-fill {
+  background: linear-gradient(180deg, #06B6D4, #3B82F6);
+  transform-origin: top;
+}
+
+.exp-marker {
+  position: absolute;
+  top: 0.15rem;
+  left: -2.25rem;
+  width: 15px;
+  height: 15px;
+  border-radius: 9999px;
+  border: 1px solid #64748B;
+  background: var(--bg-base);
+  transition: border-color 0.4s ease;
+}
+.exp-marker::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 9999px;
+  background: #06B6D4;
+  transform: scale(0);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.exp-marker[data-on] { border-color: #06B6D4; }
+.exp-marker[data-on]::after { transform: scale(1); }
+@media (min-width: 640px) {
+  .exp-marker { left: -3rem; }
+}
+
+.exp-goal {
+  background: rgba(14, 20, 36, 0.8);
+  border: 1px solid var(--border);
 }
 
 /* ─── About stats: columns split by hairlines, no cards ───────────── */
@@ -442,11 +480,6 @@ body {
 }
 @media (min-width: 640px) {
   .about-stats > div + div { padding-left: 1.5rem; }
-}
-
-/* ─── Timeline glow line ─────────────────────────────────────────── */
-.timeline-line {
-  background: linear-gradient(to bottom, var(--accent-cyan), rgba(6,182,212,0.1));
 }
 
 /* ─── Footer ─────────────────────────────────────────────────────── */
