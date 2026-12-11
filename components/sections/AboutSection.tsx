@@ -2,13 +2,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import CountUp from "@/components/interactive/CountUp";
 import ScrollLitText from "@/components/interactive/ScrollLitText";
-import type { StatItem } from "@/types";
-
-const stats: StatItem[] = [
-  { value: "3+",  label: "Years Experience"   },
-  { value: "10+", label: "Projects Completed" },
-  { value: "13",  label: "Technologies"       },
-];
+import { stats } from "@/data/stats";
 
 const focusAreas = ["Web Dev", "API Dev", "Automation", "AI Automation"];
 

@@ -10,6 +10,7 @@ import {
   Vector3,
   WebGLRenderer,
 } from "three";
+import { CAMERA_Z, FOV, HOME_LOOK, SPHERE_RADIUS } from "@/lib/scene-layout";
 
 /* Shapes ------------------------------------------------------------------ */
 
@@ -37,7 +38,7 @@ const sphere: ShapeFn = (count, rand) => {
     const y = 1 - (i / (count - 1)) * 2;
     const r = Math.sqrt(1 - y * y);
     const theta = golden * i;
-    const radius = dust ? 1.75 + rand() * 0.9 : 1.55 + gaussian(rand) * 0.025;
+    const radius = dust ? 1.75 + rand() * 0.9 : SPHERE_RADIUS + gaussian(rand) * 0.025;
     out[i * 3] = Math.cos(theta) * r * radius;
     out[i * 3 + 1] = y * radius;
     out[i * 3 + 2] = Math.sin(theta) * r * radius;
@@ -165,7 +166,7 @@ interface SectionLook {
 
 // One look per page section, in page order. x/y are world units (visible height is about 5).
 const DESKTOP: SectionLook[] = [
-  { id: "home",       shape: 0, x: 2.25, y: 0.05,  scale: 0.88, alpha: 1.0,  tiltX: 0,    wave: 0 },
+  { id: "home",       shape: 0, ...HOME_LOOK,                  alpha: 1.0,  tiltX: 0,    wave: 0 },
   { id: "about",      shape: 1, x: 2.1,  y: 0,     scale: 0.78, alpha: 0.7,  tiltX: 0.2,  wave: 0 },
   { id: "projects",   shape: 2, x: 0,    y: -1.35, scale: 1.15, alpha: 0.5,  tiltX: 0.45, wave: 0.22 },
   { id: "skills",     shape: 3, x: 0,    y: 0,     scale: 1.15, alpha: 0.5,  tiltX: 1.05, wave: 0 },
@@ -272,8 +273,6 @@ interface Options {
 
 const SHAPES: ShapeFn[] = [sphere, rings, wave, galaxy, helix, shell];
 const PULSE_EVENT = "particles:pulse";
-const CAMERA_Z = 6;
-const FOV = 45;
 const INTERACTIVE = "a, button, input, textarea, select, label, [role='button']";
 
 const rgb = (hex: number) => new Vector3(((hex >> 16) & 255) / 255, ((hex >> 8) & 255) / 255, (hex & 255) / 255);
