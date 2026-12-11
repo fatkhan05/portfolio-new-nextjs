@@ -9,7 +9,7 @@ const schema = z.object({
 });
 
 const UNAVAILABLE_MESSAGE =
-  "The contact form is unavailable right now. Please email me at fatkhanakbar46@gmail.com.";
+  "The contact form is unavailable right now. Please email me at fatkhan.akbar.work@gmail.com.";
 const SEND_FAILED_MESSAGE =
   "Your message couldn't be sent. Please try again or email me directly.";
 const DEFAULT_FROM = "Portfolio Contact <onboarding@resend.dev>";

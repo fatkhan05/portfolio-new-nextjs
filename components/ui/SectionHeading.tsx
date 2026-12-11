@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import RevealWords from "@/components/interactive/RevealWords";
 
 interface SectionHeadingProps {
   label?: string;
@@ -18,22 +19,6 @@ export default function SectionHeading({
   align = "center",
   className,
 }: SectionHeadingProps) {
-  // Split title so we can accent a specific word
-  const renderTitle = () => {
-    if (!accentWord) return title;
-    const idx = title.lastIndexOf(accentWord);
-    if (idx === -1) return title;
-    const before = title.slice(0, idx);
-    const after = title.slice(idx + accentWord.length);
-    return (
-      <>
-        {before}
-        <span className="gradient-text">{accentWord}</span>
-        {after}
-      </>
-    );
-  };
-
   return (
     <div className={cn("flex flex-col gap-3", align === "center" && "items-center text-center", className)}>
       {label && (
@@ -52,8 +37,8 @@ export default function SectionHeading({
           />
         </span>
       )}
-      <h2 className="text-2xl sm:text-3xl font-bold tracking-tight" style={{ color: "var(--text-primary)" }}>
-        {renderTitle()}
+      <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.1]" style={{ color: "var(--text-primary)" }}>
+        <RevealWords text={title} accentWord={accentWord} />
       </h2>
       {description && (
         <p className="max-w-xl text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>

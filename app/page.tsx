@@ -6,10 +6,12 @@ import ProjectsSection from "@/components/sections/ProjectsSection";
 import SkillsSection from "@/components/sections/SkillsSection";
 import ExperienceSection from "@/components/sections/ExperienceSection";
 import ContactSection from "@/components/sections/ContactSection";
+import InteractiveLayer from "@/components/interactive/InteractiveLayer";
 
 export default function Home() {
   return (
     <>
+      <InteractiveLayer />
       <AnimatedNavFramer />
 
       <main id="main-content" className="relative z-10 flex-1">

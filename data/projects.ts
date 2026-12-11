@@ -1,5 +1,9 @@
 import type { Project } from "@/types";
 
+// featured: true  → a large stacked panel, in the order listed here.
+// featured: false → a row in the "More projects" list below the panels.
+// Images go in public/image/project; 16:10 or wider screenshots fit both layouts best.
+
 export const projects: Project[] = [
   {
     id: "cinema-ticketing-system",

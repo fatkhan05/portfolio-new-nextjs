@@ -16,7 +16,7 @@ export const socialLinks: SocialLink[] = [
   {
     id: "email",
     label: "Send an email",
-    href: "mailto:fatkhanakbar46@gmail.com",
+    href: "mailto:fatkhan.akbar.work@gmail.com",
     icon: "mail",
   },
 ];

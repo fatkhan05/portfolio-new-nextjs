@@ -1,7 +1,8 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
+import { useMotionPaused, usePrefersReducedMotion } from "@/lib/motion-store";
 
 export interface TextScannerProps {
   text?: string;
@@ -18,7 +19,11 @@ export function TextScanner({
   accentColor,
   duration = 2.6,
 }: TextScannerProps) {
-  const reducedMotion = useReducedMotion();
+  // Hydration-safe: matches the server markup first, then switches to the static version.
+  // The page-wide pause button stops it too.
+  const prefersReduced = usePrefersReducedMotion();
+  const paused = useMotionPaused();
+  const reducedMotion = prefersReduced || paused;
 
   const ink    = inkColor    ?? "var(--foreground)";
   const accent = accentColor ?? "var(--primary)";

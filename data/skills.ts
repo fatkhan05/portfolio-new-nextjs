@@ -19,6 +19,7 @@ export const skillCategories: SkillCategory[] = [
     subtitle: "Services & APIs",
     color: "blue",
     skills: [
+      { name: "Go" },
       { name: "Laravel" },
       { name: "PHP" },
       { name: "Node.js" },
